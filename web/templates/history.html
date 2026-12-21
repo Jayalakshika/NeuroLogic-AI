@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NeuroLogic AI | Patient Records</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080f20;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 235px;
+    min-width: 235px;
+    background: #101b30;
+    padding: 28px 18px;
+    border-right: 1px solid #263b56;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 45px;
+}
+
+.brand i,
+.brand span {
+    color: #22d3ee;
+}
+
+.brand i {
+    margin-right: 9px;
+}
+
+.menu-title {
+    color: #71849f;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 20px 10px;
+}
+
+.nav-link {
+    display: block;
+    color: #a9b9ce;
+    padding: 14px;
+    margin: 7px 0;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.nav-link i {
+    width: 27px;
+    color: #22d3ee;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #173452;
+    color: #22d3ee;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 38px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: #22d3ee;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.header h1 {
+    color: white;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.header p {
+    color: #8295af;
+    font-size: 13px;
+}
+
+.new-btn {
+    background: #087eae;
+    color: white;
+    text-decoration: none;
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.new-btn:hover {
+    background: #0891b2;
+}
+
+/* RECORD CARD */
+
+.records-card {
+    background: #111e34;
+    border: 1px solid #263b56;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.records-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.records-heading h2 {
+    color: white;
+    font-size: 17px;
+}
+
+.records-heading h2 i {
+    color: #22d3ee;
+    margin-right: 8px;
+}
+
+.records-heading p {
+    color: #8295af;
+    font-size: 11px;
+}
+
+.count {
+    color: #22d3ee;
+    background: #15334d;
+    padding: 10px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* SEARCH */
+
+.search-box {
+    max-width: 450px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #0a1529;
+    border: 1px solid #294564;
+    border-radius: 9px;
+    padding: 0 15px;
+    margin-bottom: 25px;
+}
+
+.search-box i {
+    color: #22d3ee;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 14px 0;
+    width: 100%;
+    margin: 0;
+}
+
+.search-box input::placeholder {
+    color: #71849f;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #192b45;
+    color: #91a4bd;
+    text-align: left;
+    padding: 15px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 17px 15px;
+    border-bottom: 1px solid #263b56;
+    color: #d5dfed;
+    font-size: 12px;
+}
+
+tbody tr:hover {
+    background: #162740;
+}
+
+.patient-icon {
+    color: #22d3ee;
+    margin-right: 9px;
+    font-size: 17px;
+}
+
+/* STATUS */
+
+.positive,
+.negative,
+.high,
+.moderate,
+.low {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.positive,
+.high {
+    color: #fca5a5;
+    background: #4a2630;
+}
+
+.negative,
+.low {
+    color: #86efac;
+    background: #153b32;
+}
+
+.moderate {
+    color: #fcd34d;
+    background: #49351b;
+}
+
+/* ACTION BUTTONS */
+
+.action-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin: 0 3px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.view-btn {
+    background: #123b59;
+    color: #22d3ee;
+}
+
+.download-btn {
+    background: #30214f;
+    color: #c4b5fd;
+}
+
+.delete-btn {
+    background: #4a202c;
+    color: #fb7185;
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+.delete-btn:hover {
+    background: #7f1d35;
+    color: white;
+}
+
+/* EMPTY */
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #8295af;
+}
+
+.footer {
+    text-align: center;
+    color: #667b96;
+    font-size: 11px;
+    padding: 30px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: auto;
+        min-width: 0;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media(max-width:500px) {
+    .records-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fa-solid fa-brain"></i>
+            NeuroLogic <span>AI</span>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a href="/" class="nav-link">
+            <i class="fa-solid fa-house"></i> Home
+        </a>
+
+        <a href="/dashboard" class="nav-link">
+            <i class="fa-solid fa-chart-pie"></i> Dashboard
+        </a>
+
+        <a href="/prediction" class="nav-link">
+            <i class="fa-solid fa-heart-pulse"></i> New Prediction
+        </a>
+
+        <a href="/history" class="nav-link active">
+            <i class="fa-solid fa-folder-open"></i> Patient Records
+        </a>
+
+        <a href="/search" class="nav-link">
+            <i class="fa-solid fa-magnifying-glass"></i> Search Patient
+        </a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="header">
+
+            <div>
+                <span class="eyebrow">PATIENT MANAGEMENT SYSTEM</span>
+
+                <h1>Patient Records</h1>
+
+                <p>
+                    Manage and access saved healthcare prediction records.
+                </p>
+            </div>
+
+            <a href="/prediction" class="new-btn">
+                <i class="fa-solid fa-plus"></i>
+                New Prediction
+            </a>
+
+        </header>
+
+        <section class="records-card">
+
+            <div class="records-heading">
+
+                <div>
+                    <h2>
+                        <i class="fa-solid fa-database"></i>
+                        All Patient Records
+                    </h2>
+
+                    <p>
+                        Search and view previously saved predictions.
+                    </p>
+                </div>
+
+                <span class="count">
+                    <i class="fa-solid fa-users"></i>
+                    {{ records|length }} Records
+                </span>
+
+            </div>
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchPatient"
+                    placeholder="Search patient by name..."
+                    onkeyup="searchPatients()"
+                >
+
+            </div>
+
+            <!-- TABLE -->
+
+            <div class="table-wrap">
+
+                <table id="patientTable">
+
+                    <thead>
+                        <tr>
+                            <th>PATIENT NAME</th>
+                            <th>PREDICTION</th>
+                            <th>PROBABILITY</th>
+                            <th>RISK LEVEL</th>
+                            <th>DATE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in records %}
+
+                        <tr>
+
+                            <td>
+                                <i class="fa-solid fa-user-circle patient-icon"></i>
+                                {{ record[1] }}
+                            </td>
+
+                            <td>
+                                {% if record[2] == 1 %}
+                                    <span class="positive">Positive</span>
+                                {% else %}
+                                    <span class="negative">Negative</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ record[3] }}%</td>
+
+                            <td>
+                                {% if record[4] == "High" %}
+                                    <span class="high">High</span>
+                                {% elif record[4] == "Moderate" %}
+                                    <span class="moderate">Moderate</span>
+                                {% else %}
+                                    <span class="low">Low</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ record[5] }}</td>
+
+                            <td>
+
+                                <!-- VIEW -->
+
+                                <a
+                                    href="{{ url_for('patient_details', patient_id=record[0]) }}"
+                                    class="action-btn view-btn"
+                                    title="View Patient Details"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+
+                                <!-- DOWNLOAD -->
+
+                                <a
+                                    href="{{ url_for('download_report', patient_id=record[0]) }}"
+                                    class="action-btn download-btn"
+                                    title="Download Patient Report"
+                                >
+                                    <i class="fa-solid fa-download"></i>
+                                </a>
+
+                                <!-- DELETE -->
+
+                                <form
+                                    action="{{ url_for('delete_patient', patient_id=record[0]) }}"
+                                    method="POST"
+                                    style="display:inline;"
+                                    onsubmit="return confirm('Are you sure you want to permanently delete this patient record?');"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="action-btn delete-btn"
+                                        title="Delete Patient Record"
+                                    >
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="empty">
+                                <i class="fa-solid fa-folder-open"></i>
+                                No patient records available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                <p id="noResults" class="empty" style="display:none;">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    No matching patient found.
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <i class="fa-solid fa-brain"></i>
+            NeuroLogic AI | Brain-Inspired. Logic-Driven. Health-Focused.
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- SEARCH FUNCTION -->
+
+<script>
+
+function searchPatients() {
+
+    const input = document.getElementById("searchPatient");
+    const filter = input.value.toLowerCase().trim();
+
+    const rows = document.querySelectorAll(
+        "#patientTable tbody tr"
+    );
+
+    let found = 0;
+
+    rows.forEach(row => {
+
+        const nameCell = row.querySelector("td");
+
+        if (!nameCell) return;
+
+        const name = nameCell.textContent.toLowerCase();
+
+        if (name.includes(filter)) {
+            row.style.display = "";
+            found++;
+        } else {
+            row.style.display = "none";
+        }
+
+    });
+
+    document.getElementById("noResults").style.display =
+        found === 0 ? "block" : "none";
+
+}
+
+</script>
+
+</body>
+</html>

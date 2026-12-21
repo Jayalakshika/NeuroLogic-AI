@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroLogic AI | Health Prediction</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #080d20;
+    color: #eef2ff;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 30px 20px;
+    background: #10182e;
+    border-right: 1px solid #263653;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #67e8f9;
+    margin-bottom: 8px;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+.tagline {
+    font-size: 11px;
+    color: #8292b5;
+    margin-bottom: 45px;
+}
+
+.nav-title {
+    font-size: 10px;
+    color: #7182a5;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px 15px;
+    margin: 8px 0;
+    border-radius: 9px;
+    color: #aab8d2;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: linear-gradient(100deg, #164e63, #312e81);
+    color: white;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 35px 45px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar p {
+    color: #8d9bb8;
+    font-size: 13px;
+}
+
+.status {
+    color: #67e8b7;
+    background: #102c30;
+    border: 1px solid #1c5c54;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.heading {
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.heading h1 span {
+    color: #67e8f9;
+}
+
+.heading p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.form-container {
+    max-width: 1050px;
+    background: #111a31;
+    border: 1px solid #263653;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+}
+
+.section {
+    margin-bottom: 32px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #293852;
+}
+
+.section-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #202d4a;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.section-title h3 {
+    font-size: 15px;
+}
+
+.section-title p {
+    font-size: 11px;
+    color: #8292b5;
+    margin-top: 4px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.field label {
+    display: block;
+    color: #b8c5dc;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 13px 14px;
+    background: #0a1226;
+    color: #f1f5ff;
+    border: 1px solid #30415f;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: #67e8f9;
+    box-shadow: 0 0 0 3px rgba(103,232,249,0.1);
+}
+
+.field select option {
+    background: #111a31;
+}
+
+.submit-area {
+    border-top: 1px solid #293852;
+    padding-top: 25px;
+    text-align: center;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #0891b2, #6d4bd8);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(80,120,255,0.3);
+}
+
+.note {
+    color: #8292b5;
+    text-align: center;
+    font-size: 11px;
+    margin-top: 18px;
+}
+
+.footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+@media(max-width: 850px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+    }
+
+    .tagline, .nav-title {
+        display: none;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px 15px;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        margin-bottom: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">🧠 NeuroLogic<span> AI</span></div>
+    <div class="tagline">Neuro-Symbolic Healthcare Intelligence</div>
+
+    <div class="nav-title">MAIN MENU</div>
+
+    <a href="/">⌂ &nbsp; Home</a>
+    <a href="/dashboard">▦ &nbsp; Dashboard</a>
+    <a href="/prediction" class="active">✚ &nbsp; New Prediction</a>
+    <a href="/history">◷ &nbsp; Patient Records</a>
+    <a href="/search">⌕ &nbsp; Search Patient</a>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <p>Healthcare Intelligence / New Prediction</p>
+        <div class="status">● AI System Active</div>
+    </div>
+
+    <div class="heading">
+        <h1>Health Risk <span>Prediction</span></h1>
+        <p>Enter the health survey indicators to analyse the patient's health risk using our machine learning and rule-based system.</p>
+    </div>
+
+    <div class="form-container">
+
+    <form action="/predict" method="POST">
+
+        <!-- PERSONAL DETAILS -->
+        <div class="section">
+
+            <div class="section-title">
+                <div class="section-icon">👤</div>
+                <div>
+                    <h3>Personal Information</h3>
+                    <p>Basic patient details</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Patient Name</label>
+                    <input type="text" name="patient_name"
+                    placeholder="Enter patient name" required>
+                </div>
+
+                <div class="field">
+                    <label>Sex (Dataset Code)</label>
+                    <select name="Sex" required>
+                        <option value="0">Female (0)</option>
+                        <option value="1">Male (1)</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Age Category (1–13)</label>
+                    <input type="number" name="Age" min="1" max="13" required>
+                </div>
+
+                <div class="field">
+                    <label>Education Level (1–6)</label>
+                    <input type="number" name="Education" min="1" max="6" required>
+                </div>
+
+                <div class="field">
+                    <label>Income Level (1–8)</label>
+                    <input type="number" name="Income" min="1" max="8" required>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MEDICAL DETAILS -->
+        <div class="section">
+
+            <div class="section-title">
+                <div class="section-icon">🩺</div>
+                <div>
+                    <h3>Medical History</h3>
+                    <p>Existing medical conditions and health checks</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>High Blood Pressure</label>
+                    <select name="HighBP" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>High Cholesterol</label>
+                    <select name="HighChol" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Cholesterol Check</label>
+                    <select name="CholCheck" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Stroke History</label>
+                    <select name="Stroke">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Heart Disease or Attack</label>
+                    <select name="HeartDiseaseorAttack">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>BMI</label>
+                    <input type="number" name="BMI" min="1" max="100" required>
+                </div>
+
+                <div class="field">
+                    <label>General Health (1 = Excellent, 5 = Poor)</label>
+                    <input type="number" name="GenHlth" min="1" max="5" required>
+                </div>
+
+                <div class="field">
+                    <label>Difficulty Walking</label>
+                    <select name="DiffWalk">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- LIFESTYLE DETAILS -->
+        <div class="section">
+
+            <div class="section-title">
+                <div class="section-icon">🏃</div>
+                <div>
+                    <h3>Lifestyle Indicators</h3>
+                    <p>Daily habits and lifestyle information</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Smoker</label>
+                    <select name="Smoker">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Physical Activity</label>
+                    <select name="PhysActivity">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Fruits Consumption</label>
+                    <select name="Fruits">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Vegetables Consumption</label>
+                    <select name="Veggies">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Heavy Alcohol Consumption</label>
+                    <select name="HvyAlcoholConsump">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Healthcare Coverage</label>
+                    <select name="AnyHealthcare">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Could Not Visit Doctor Due to Cost</label>
+                    <select name="NoDocbcCost">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- HEALTH DETAILS -->
+        <div class="section">
+
+            <div class="section-title">
+                <div class="section-icon">💙</div>
+                <div>
+                    <h3>Physical & Mental Health</h3>
+                    <p>Health condition during the past 30 days</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Mental Health (Days, 0–30)</label>
+                    <input type="number" name="MentHlth" min="0" max="30" required>
+                </div>
+
+                <div class="field">
+                    <label>Physical Health (Days, 0–30)</label>
+                    <input type="number" name="PhysHlth" min="0" max="30" required>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="submit-area">
+            <button type="submit" class="submit-btn">
+                ✨ Analyse Health Risk →
+            </button>
+
+            <p class="note">
+                🔒 Information is used for this educational research application.
+                This prediction is not a medical diagnosis.
+            </p>
+        </div>
+
+    </form>
+    </div>
+
+    <div class="footer">
+        © 2026 NeuroLogic AI | Neuro-Symbolic Healthcare Intelligence
+    </div>
+
+</main>
+
+</body>
+</html>

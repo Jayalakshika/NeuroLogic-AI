@@ -1,0 +1,100 @@
+NEUROLOGIC AI - EDA INSIGHTS
+=============================================
+
+Total Records: 253680
+Total Features: 21
+
+--- TARGET DISTRIBUTION ---
+Diabetes_binary
+0    218334
+1     35346
+Name: count, dtype: int64
+Diabetes_binary
+0    86.066698
+1    13.933302
+Name: proportion, dtype: float64
+
+--- BMI STATISTICS ---
+count    253680.000000
+mean         28.382364
+std           6.608694
+min          12.000000
+25%          24.000000
+50%          27.000000
+75%          31.000000
+max          98.000000
+Name: BMI, dtype: float64
+
+--- AGE CATEGORY ANALYSIS ---
+Age
+1      1.368421
+2      1.842590
+3      2.822979
+4      4.528684
+5      6.504920
+6      8.789545
+7     11.735198
+8     13.826544
+9     17.245217
+10    20.370255
+11    21.845918
+12    21.295369
+13    18.481829
+Name: Diabetes_binary, dtype: float64
+
+--- HEALTH FACTOR ANALYSIS ---
+
+HighBP:
+HighBP
+0     6.035167
+1    24.445690
+Name: Diabetes_binary, dtype: float64
+
+HighChol:
+HighChol
+0     7.981436
+1    22.014853
+Name: Diabetes_binary, dtype: float64
+
+Smoker:
+Smoker
+0    12.055332
+1    16.292929
+Name: Diabetes_binary, dtype: float64
+
+PhysActivity:
+PhysActivity
+0    21.144754
+1    11.612651
+Name: Diabetes_binary, dtype: float64
+
+HeartDiseaseorAttack:
+HeartDiseaseorAttack
+0    11.953679
+1    32.972000
+Name: Diabetes_binary, dtype: float64
+
+--- CORRELATION WITH TARGET ---
+Diabetes_binary         1.000000
+GenHlth                 0.293569
+HighBP                  0.263129
+DiffWalk                0.218344
+BMI                     0.216843
+HighChol                0.200276
+Age                     0.177442
+HeartDiseaseorAttack    0.177282
+PhysHlth                0.171337
+Stroke                  0.105816
+MentHlth                0.069315
+CholCheck               0.064761
+Smoker                  0.060789
+NoDocbcCost             0.031433
+Sex                     0.031430
+AnyHealthcare           0.016255
+Fruits                 -0.040779
+Veggies                -0.056584
+HvyAlcoholConsump      -0.057056
+PhysActivity           -0.118133
+Education              -0.124456
+Income                 -0.163919
+Name: Diabetes_binary, dtype: float64

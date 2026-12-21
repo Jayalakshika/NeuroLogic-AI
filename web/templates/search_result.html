@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results | NeuroLogic AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            background: #080d1b;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 { color: #48dfff; }
+
+        .subtitle {
+            color: #9ba9c5;
+            margin-bottom: 30px;
+        }
+
+        .patient-card {
+            background: #111b30;
+            border: 1px solid #263956;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .patient-card h3 { color: #48dfff; }
+
+        .details {
+            color: #c3cee2;
+            line-height: 2;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            margin: 8px 5px 0 0;
+            border-radius: 7px;
+            background: #087fbd;
+            color: white;
+            text-decoration: none;
+        }
+
+        .empty {
+            background: #111b30;
+            padding: 30px;
+            border-radius: 12px;
+            color: #aab8d0;
+        }
+
+        .back {
+            color: #48dfff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('search_patient') }}" class="back">
+        <i class="fa-solid fa-arrow-left"></i> Back to Search
+    </a>
+
+    <h1><i class="fa-solid fa-magnifying-glass"></i> Search Results</h1>
+
+    <p class="subtitle">
+        Results for patient: {{ search_name }}
+    </p>
+
+    {% if records %}
+
+        <h3> {{ records|length }} Record(s) Found</h3>
+
+        {% for patient in records %}
+
+        <div class="patient-card">
+
+            <h3>
+                <i class="fa-solid fa-user-circle"></i>
+                {{ patient.name }}
+            </h3>
+
+            <div class="details">
+                <p><b>Record ID:</b> {{ patient.id }}</p>
+
+                <p><b>Prediction:</b>
+                    {{ "Positive" if patient.prediction == 1 else "Negative" }}
+                </p>
+
+                <p><b>Probability:</b> {{ patient.probability }}%</p>
+
+                <p><b>Risk Score:</b> {{ patient.risk_score }}</p>
+
+                <p><b>Risk Level:</b> {{ patient.risk_level }}</p>
+
+                <p><b>Created:</b> {{ patient.created_at }}</p>
+            </div>
+
+            <a class="btn"
+               href="{{ url_for('patient_details', patient_id=patient.id) }}">
+                <i class="fa-solid fa-eye"></i> View Details
+            </a>
+
+            <a class="btn"
+               href="{{ url_for('download_report', patient_id=patient.id) }}">
+                <i class="fa-solid fa-download"></i> Download PDF
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            No patient records found for "{{ search_name }}".
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

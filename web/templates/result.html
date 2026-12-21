@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NeuroLogic AI | Prediction Results</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #080d20;
+    color: #eef2ff;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 30px 20px;
+    background: #10182e;
+    border-right: 1px solid #263653;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #67e8f9;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+.tagline {
+    color: #8292b5;
+    font-size: 10px;
+    margin-top: 8px;
+    margin-bottom: 45px;
+}
+
+.nav-title {
+    font-size: 10px;
+    color: #7182a5;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px 15px;
+    margin: 8px 0;
+    border-radius: 9px;
+    color: #aab8d2;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: linear-gradient(100deg,#164e63,#312e81);
+    color: white;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 35px 45px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar p {
+    color: #8d9bb8;
+    font-size: 12px;
+}
+
+.status {
+    color: #67e8b7;
+    background: #102c30;
+    border: 1px solid #1c5c54;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.heading {
+    margin-bottom: 28px;
+}
+
+.heading h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.heading h1 span {
+    color: #67e8f9;
+}
+
+.heading p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.success {
+    padding: 15px 18px;
+    background: #102c2b;
+    border: 1px solid #236b57;
+    border-radius: 10px;
+    color: #6ee7b7;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: #111a31;
+    border: 1px solid #263653;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.card-title {
+    font-size: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-title span {
+    font-size: 20px;
+}
+
+.patient-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.info-box {
+    background: #0a1226;
+    border: 1px solid #293852;
+    padding: 16px;
+    border-radius: 9px;
+}
+
+.info-box small {
+    display: block;
+    color: #8292b5;
+    font-size: 10px;
+    margin-bottom: 9px;
+}
+
+.info-box strong {
+    font-size: 14px;
+}
+
+.prediction-box {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg,#122943,#1b1b42);
+    border: 1px solid #334b6a;
+    border-radius: 12px;
+}
+
+.prediction-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.prediction-box h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.prediction-box p {
+    color: #aab8d2;
+    font-size: 12px;
+}
+
+.probability {
+    margin-top: 25px;
+}
+
+.probability-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.progress {
+    height: 10px;
+    border-radius: 20px;
+    background: #263653;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: {{ probability }}%;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#0891b2,#a78bfa);
+}
+
+.risk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.risk-box {
+    background: #0a1226;
+    border: 1px solid #293852;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.risk-box small {
+    color: #8292b5;
+    font-size: 11px;
+}
+
+.risk-box h2 {
+    margin-top: 12px;
+    font-size: 22px;
+    color: #67e8f9;
+}
+
+.low {
+    color: #6ee7b7 !important;
+}
+
+.moderate {
+    color: #fbbf24 !important;
+}
+
+.high {
+    color: #fb7185 !important;
+}
+
+.rule-item {
+    background: #0a1226;
+    border: 1px solid #293852;
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 10px;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.rule-item span {
+    color: #67e8b7;
+    margin-right: 10px;
+}
+
+.no-rule {
+    color: #94a3b8;
+    font-size: 12px;
+    padding: 15px 0;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.action-buttons a {
+    text-decoration: none;
+    padding: 14px 20px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.primary {
+    background: linear-gradient(100deg,#0891b2,#6d4bd8);
+    color: white;
+}
+
+.secondary {
+    background: #17243c;
+    border: 1px solid #344761;
+    color: #dceaff;
+}
+
+.action-buttons a:hover {
+    transform: translateY(-3px);
+}
+
+.disclaimer {
+    text-align: center;
+    color: #71809c;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 30px;
+}
+
+.footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+@media(max-width:850px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+    }
+
+    .tagline,.nav-title {
+        display: none;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px 15px;
+    }
+
+    .patient-grid,.risk-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">🧠 NeuroLogic<span> AI</span></div>
+    <div class="tagline">Neuro-Symbolic Healthcare Intelligence</div>
+
+    <div class="nav-title">MAIN MENU</div>
+
+    <a href="/">⌂ &nbsp; Home</a>
+    <a href="/dashboard">▦ &nbsp; Dashboard</a>
+    <a href="/prediction">✚ &nbsp; New Prediction</a>
+    <a href="/history">◷ &nbsp; Patient Records</a>
+    <a href="/search">⌕ &nbsp; Search Patient</a>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <p>Healthcare Intelligence / Analysis Results</p>
+        <div class="status">● Analysis Completed</div>
+    </div>
+
+    <div class="heading">
+        <h1>Health Analysis <span>Results</span></h1>
+        <p>Machine learning prediction and rule-based health assessment.</p>
+    </div>
+
+    <div class="success">
+        ✓ &nbsp; Prediction successfully saved!
+    </div>
+
+    <!-- PATIENT INFORMATION -->
+
+    <div class="card">
+
+        <h2 class="card-title">
+            <span>👤</span> Patient Information
+        </h2>
+
+        <div class="patient-grid">
+
+            <div class="info-box">
+                <small>PATIENT NAME</small>
+                <strong>{{ patient_name }}</strong>
+            </div>
+
+            <div class="info-box">
+                <small>RECORD ID</small>
+                <strong>NLA-{{ record_id }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ML PREDICTION -->
+
+    <div class="card">
+
+        <h2 class="card-title">
+            <span>🧠</span> Machine Learning Prediction
+        </h2>
+
+        <div class="prediction-box">
+
+            {% if prediction == 1 %}
+
+                <div class="prediction-icon">⚠️</div>
+                <h2 style="color:#fb7185;">Positive Prediction</h2>
+
+            {% else %}
+
+                <div class="prediction-icon">✓</div>
+                <h2 style="color:#6ee7b7;">Negative Prediction</h2>
+
+            {% endif %}
+
+            <p>Model-predicted probability for the positive class</p>
+
+            <div class="probability">
+
+                <div class="probability-label">
+                    <span>Positive Class Probability</span>
+                    <strong>{{ probability }}%</strong>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RULE ANALYSIS -->
+
+    <div class="card">
+
+        <h2 class="card-title">
+            <span>⚖️</span> Rule-Based Analysis
+        </h2>
+
+        <div class="risk-grid">
+
+            <div class="risk-box">
+
+                <small>RULE-BASED RISK LEVEL</small>
+
+                <h2 class="{% if rule_result.risk_level == 'Low' %}low{% elif rule_result.risk_level == 'Moderate' %}moderate{% else %}high{% endif %}">
+                    {{ rule_result.risk_level }}
+                </h2>
+
+            </div>
+
+            <div class="risk-box">
+
+                <small>RULE SCORE</small>
+
+                <h2>{{ rule_result.risk_score }} / 5</h2>
+
+            </div>
+
+        </div>
+
+        <h3 style="font-size:14px;margin-top:25px;">
+            Triggered Rules
+        </h3>
+
+        {% for rule in rule_result.triggered_rules %}
+
+            <div class="rule-item">
+                <span>✓</span> {{ rule }}
+            </div>
+
+        {% else %}
+
+            <div class="no-rule">
+                No predefined rules triggered.
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- ACTIONS -->
+
+    <div class="action-buttons">
+
+        <a href="/prediction" class="primary">
+            ✚ &nbsp; New Prediction
+        </a>
+
+        <a href="/dashboard" class="secondary">
+            ▦ &nbsp; Dashboard
+        </a>
+
+        <a href="/" class="secondary">
+            ⌂ &nbsp; Home
+        </a>
+
+        <a href="{{ url_for('download_report', patient_id=record_id) }}"
+           class="secondary">
+            ↓ &nbsp; Download PDF
+        </a>
+
+    </div>
+
+    <div class="disclaimer">
+        Research and educational use only.<br>
+        This AI prediction is not a medical diagnosis.
+    </div>
+
+    <div class="footer">
+        © 2026 NeuroLogic AI | Neuro-Symbolic Healthcare Intelligence
+    </div>
+
+</main>
+
+</body>
+</html>
